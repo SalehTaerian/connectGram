@@ -6,9 +6,11 @@ using namespace std;
 class User
 {
 private:
+    int id;
+    static int lastId;
     string username;
     string password;
-
+    
 public:
-    User();
+    User(string username , string password);
 };
