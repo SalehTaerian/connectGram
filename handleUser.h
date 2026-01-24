@@ -1,13 +1,14 @@
-#include "user.h"
-class handleUser
+#pragma once
+#include "userNode.h"
+class HandleUser
 {
 private:
+    UserNode *headNode;
 
-    
 public:
-    handleUser();
+    HandleUser(UserNode *headNode);
+    void addUser(string username, string password);
+    //seach
 };
-
-
 
 // try
