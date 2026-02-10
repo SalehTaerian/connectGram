@@ -1,14 +1,18 @@
 #pragma once
 #include "userNode.h"
+#include "userTrie.h"
+#include <vector>
+
 class HandleUser
 {
 private:
-    UserNode *headNode;
+    vector<User *> users;
+    userTrie trie;
+    User *loggedInUsers ;
 
 public:
-    HandleUser(UserNode *headNode);
-    void addUser(string username, string password);
-    //seach
+    HandleUser(TrieNode *headNode);
+    void signup(string username, string password);
+    void login(string username, string password);
+    void searchUser(string username);//User*
 };
-
-// try

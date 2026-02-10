@@ -1,11 +1,10 @@
 #pragma once
 #include "user.h"
-class UserNode
+class TrieNode
 {
-private:
-    User *data;
-    User *left;
-    User *right;
 public:
-    UserNode(User *data, User *left= nullptr, User *right = nullptr);
+    TrieNode *children[26];
+    bool endWord;
+    int userId;
+    TrieNode();
 };

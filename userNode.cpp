@@ -1,5 +1,11 @@
 #pragma once
 #include "userNode.h"
-UserNode::UserNode(User *data, User *left, User *right):data(data) ,left(left) ,right(right)
-{  
+TrieNode::TrieNode()
+{
+    endWord = false;
+    userId = -1;
+    for (int i = 0; i < 26;i++)
+    {
+        children[i] = nullptr;
+    }
 }

@@ -13,4 +13,7 @@ private:
     
 public:
     User(string username , string password);
+    int getId();
+    string getUsername();
+    bool checkPassword(string password);
 };
