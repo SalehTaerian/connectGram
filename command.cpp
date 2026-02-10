@@ -1,5 +1,6 @@
 #pragma once
 #include "command.h"
+#include <sstream>
 void Commands::welcome()
 {
     cout << "*****welcome to ConnectGram!*****" << endl;
@@ -11,18 +12,43 @@ void Commands::handleComamnds()
     {
         string command;
         getline(cin, command);
-        int dlmIndex = command.find(' ');
-        string prompt = command.substr(0, dlmIndex);
-        int len = command.length();
-        string promp2 = command.substr(dlmIndex + 1, len - dlmIndex - 1);
+        string prompt, prompt2, prompt3;
+        stringstream wordParse(command);
+        wordParse >> prompt;
+        wordParse >> prompt2;
+        wordParse >> prompt3;
         if (prompt == "signup")
         {
+            if (prompt2.empty() || prompt3.empty())
+            {
+                cout << "enter valid inputs!" << endl;
+            }
+            else
+            {
+                userHandler.signup(prompt2, prompt3);
+            }
         }
         else if (prompt == "login")
         {
+            if (prompt2.empty() || prompt3.empty())
+            {
+                cout << "enter valid inputs!" << endl;
+            }
+            else
+            {
+                userHandler.login(prompt2, prompt3);
+            }
         }
         else if (prompt == "search_user")
         {
+            if (prompt2.empty())
+            {
+                cout << "enter valid inputs!" << endl;
+            }
+            else
+            {
+                userHandler.searchUser(prompt2);
+            }
         }
         else if (prompt == "follow")
         {
@@ -53,7 +79,7 @@ void Commands::handleComamnds()
         }
         else
         {
-            cout << "unsupported command"<<endl;
+            cout << "unsupported command!" << endl;
         }
     }
 }

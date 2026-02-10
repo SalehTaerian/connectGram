@@ -5,14 +5,13 @@
 
 class HandleUser
 {
-private:
+public:
     vector<User *> users;
     userTrie trie;
-    User *loggedInUsers ;
+    User *loggedInUser;
 
-public:
-    HandleUser(TrieNode *headNode);
+    HandleUser();
     void signup(string username, string password);
     void login(string username, string password);
-    void searchUser(string username);//User*
+    void searchUser(string username);
 };
