@@ -37,3 +37,27 @@ void HandleUser::searchUser(string username)
 {
     trie.searchPrefix(username);
 }
+void HandleUser::follow(string username)
+{
+    for(auto user:users)
+    {
+        if(user->getUsername() == username)
+        {
+            followGraph.follow(loggedInUser->getId(), user->getId());
+            return;
+        }
+    }
+    cout << "user not found!"<<endl;
+}
+void HandleUser::unFollow(string username)
+{
+    for(auto user:users)
+    {
+        if(user->getUsername() == username)
+        {
+            followGraph.unFollow(loggedInUser->getId() , user->getId());
+            return;
+        }
+    }
+    cout << "user not found!"<<endl;
+}

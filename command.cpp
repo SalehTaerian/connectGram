@@ -52,9 +52,11 @@ void Commands::handleComamnds()
         }
         else if (prompt == "follow")
         {
+            userHandler.follow(prompt2);
         }
         else if (prompt == "unfollow")
         {
+            userHandler.unFollow(prompt2);
         }
         else if (prompt == "post")
         {
