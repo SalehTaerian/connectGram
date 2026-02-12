@@ -52,20 +52,53 @@ void Commands::handleComamnds()
         }
         else if (prompt == "follow")
         {
-            userHandler.follow(prompt2);
+            if (prompt2.empty())
+            {
+                cout << "enter valid inputs!" << endl;
+            }
+            else
+            {
+                userHandler.follow(prompt2);
+            }
         }
         else if (prompt == "unfollow")
         {
-            userHandler.unFollow(prompt2);
+            if (prompt2.empty())
+            {
+                cout << "enter valid inputs!" << endl;
+            }
+            else
+            {
+                userHandler.unFollow(prompt2);
+            }
         }
         else if (prompt == "post")
         {
+            int spaceIndex = command.find(' ');
+            string content = command.substr(spaceIndex + 1, command.length() - (spaceIndex + 1));
+            if (content.empty())
+            {
+                cout << "enter valid inputs!" << endl;
+            }
+            else
+            {
+                postManager.publish(content, userHandler.loggedInUser->getUsername());
+            }
         }
         else if (prompt == "trend")
         {
+            if (prompt2.empty())
+            {
+                cout << "enter valid inputs!" << endl;
+            }
+            else
+            {
+                postManager.trend(prompt2);
+            }
         }
         else if (prompt == "like")
         {
+            postManager.like(stoi(prompt2), userHandler.loggedInUser->getId());
         }
         else if (prompt == "show_feed")
         {
@@ -78,6 +111,7 @@ void Commands::handleComamnds()
         }
         else if (prompt == "close")
         {
+            exit(0);
         }
         else
         {
